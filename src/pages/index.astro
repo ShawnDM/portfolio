@@ -1,0 +1,274 @@
+---
+import { person, pillars, builds, career, toolkit, education } from '../data/portfolio';
+import '../styles/global.css';
+
+const title = `${person.name} — ${person.headline}`;
+const description = person.subhead;
+const year = new Date().getFullYear();
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f4efe6" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to selected work</a>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-mark">S.</span>
+        <span class="brand-text">SHAWN DELA MASA</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#career">Career</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="topbar-meta">CASE FILE 001 · TORONTO, ON</p>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker"><span class="dot" aria-hidden="true"></span> Technical support · Integrations · Security operations</p>
+          <h1>{person.headline}</h1>
+          <p class="subhead">{person.subhead}</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">See the proof ↓</a>
+            <a class="btn btn-ghost" href={`mailto:${person.email}`}>Email me</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Experience</dt><dd>5+ years, SaaS &amp; payments</dd></div>
+            <div><dt>Currently</dt><dd>Money Support, Shopify</dd></div>
+            <div><dt>Based in</dt><dd>{person.location}</dd></div>
+          </dl>
+        </div>
+
+        <aside class="case-card" aria-label="Summary card">
+          <div class="case-card-head">
+            <span>ESCALATION SUMMARY</span>
+            <span>№ 001</span>
+          </div>
+          <dl>
+            <div><dt>Subject</dt><dd>{person.name}</dd></div>
+            <div><dt>Role</dt><dd>{person.role}</dd></div>
+            <div><dt>Previously</dt><dd>Integrations &amp; Pay, 7shifts · SOC Analyst, Access 2 Networks</dd></div>
+            <div><dt>Focus</dt><dd>Complex escalations, integrations, AI-assisted tooling</dd></div>
+            <div><dt>Education</dt><dd>{education.credential}, {education.school}</dd></div>
+          </dl>
+          <div class="stamp" aria-hidden="true">RESOLVED</div>
+          <p class="case-card-foot">Problem → diagnosis → working system. That is the whole job, and this page is the evidence.</p>
+        </aside>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>ESCALATIONS ✳ INTEGRATIONS ✳ PAYMENTS ✳ SECURITY ✳ AUTOMATION ✳ DOCUMENTATION ✳&nbsp;</span>
+          <span>ESCALATIONS ✳ INTEGRATIONS ✳ PAYMENTS ✳ SECURITY ✳ AUTOMATION ✳ DOCUMENTATION ✳&nbsp;</span>
+        </div>
+      </div>
+
+      <!-- WHAT I DO -->
+      <section class="section" id="what">
+        <div class="section-head">
+          <p class="section-index">01 / WHAT I DO</p>
+          <h2>Three moves, every time.</h2>
+        </div>
+        <div class="pillars">
+          {pillars.map((p) => (
+            <article class="pillar reveal">
+              <p class="pillar-id">{p.id}</p>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- SELECTED BUILDS -->
+      <section class="section" id="work">
+        <div class="section-head">
+          <p class="section-index">02 / SELECTED BUILDS</p>
+          <h2>Case files, not claims.</h2>
+          <p class="section-note">Internal builds are described in general terms. Outcomes are stated only where they are known — no invented metrics.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter builds">
+          <button type="button" class="filter is-active" data-filter="all">All cases</button>
+          <button type="button" class="filter" data-filter="support">Support tools</button>
+          <button type="button" class="filter" data-filter="play">Play</button>
+        </div>
+
+        <div class="cases">
+          {builds.map((b) => (
+            <article class="case reveal" data-category={b.category}>
+              <header class="case-head">
+                <span class="case-id">{b.id}</span>
+                <span class="case-context">{b.context}</span>
+                <span class="case-status">● Closed</span>
+              </header>
+              <h3>{b.title}</h3>
+              <div class="case-grid">
+                <div>
+                  <h4>Problem</h4>
+                  <p>{b.problem}</p>
+                </div>
+                <div>
+                  <h4>What I built</h4>
+                  <p>{b.built}</p>
+                </div>
+                <div>
+                  <h4>What it proves</h4>
+                  <p>{b.proves}</p>
+                </div>
+              </div>
+              {b.link && (
+                <p class="case-link"><a href={b.link} target="_blank" rel="noreferrer">{b.linkLabel} ↗</a></p>
+              )}
+            </article>
+          ))}
+        </div>
+        <p class="filter-empty" hidden>No cases in this category yet.</p>
+      </section>
+
+      <!-- CAREER -->
+      <section class="section section-dark" id="career">
+        <div class="section-head">
+          <p class="section-index">03 / CAREER ROUTE</p>
+          <h2>Support, payments, security — in that order, on purpose.</h2>
+        </div>
+        <ol class="route">
+          {career.map((job) => (
+            <li class="route-stop reveal">
+              <div class="route-meta">
+                <p class="route-dates">{job.dates}</p>
+                <p class="route-company">{job.company}</p>
+              </div>
+              <div class="route-body">
+                <h3>{job.role}</h3>
+                <ul>
+                  {job.points.map((point) => <li>{point}</li>)}
+                </ul>
+              </div>
+            </li>
+          ))}
+          <li class="route-stop reveal">
+            <div class="route-meta">
+              <p class="route-dates">{education.dates}</p>
+              <p class="route-company">{education.school}</p>
+            </div>
+            <div class="route-body">
+              <h3>{education.credential}</h3>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- TOOLKIT -->
+      <section class="section" id="toolkit">
+        <div class="section-head">
+          <p class="section-index">04 / TOOLKIT</p>
+          <h2>What I reach for.</h2>
+        </div>
+        <div class="toolkit">
+          {toolkit.map((group) => (
+            <article class="tool-group reveal">
+              <h3>{group.group}</h3>
+              <ul class="chips">
+                {group.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section contact" id="contact">
+        <p class="section-index">05 / CONTACT</p>
+        <h2>Have a messy problem?</h2>
+        <p class="contact-lede">That is my favourite kind. Reach out and tell me where it hurts.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href={`mailto:${person.email}`}>{person.email}</a>
+          <button type="button" class="btn btn-ghost" id="copy-email" data-email={person.email}>Copy email</button>
+          <a class="btn btn-ghost" href={person.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+          {person.linkedin && (
+            <a class="btn btn-ghost" href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          )}
+        </div>
+        <p class="copy-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© {year} {person.name} · {person.location}</p>
+      <p class="footer-stamp">FILE CLOSED — RESOLVED.</p>
+    </footer>
+
+    <script>
+      // Build filters
+      const filters = document.querySelectorAll<HTMLButtonElement>('.filter');
+      const cases = document.querySelectorAll<HTMLElement>('.case');
+      const empty = document.querySelector<HTMLElement>('.filter-empty');
+      filters.forEach((button) => {
+        button.addEventListener('click', () => {
+          filters.forEach((b) => b.classList.toggle('is-active', b === button));
+          const wanted = button.dataset.filter;
+          let visible = 0;
+          cases.forEach((card) => {
+            const show = wanted === 'all' || card.dataset.category === wanted;
+            card.hidden = !show;
+            if (show) visible += 1;
+          });
+          if (empty) empty.hidden = visible !== 0;
+        });
+      });
+
+      // Copy email
+      const copyButton = document.querySelector<HTMLButtonElement>('#copy-email');
+      const copyStatus = document.querySelector<HTMLElement>('.copy-status');
+      copyButton?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(copyButton.dataset.email ?? '');
+          if (copyStatus) copyStatus.textContent = 'Email copied.';
+        } catch {
+          if (copyStatus) copyStatus.textContent = 'Copy failed — the address is on the button to the left.';
+        }
+      });
+
+      // Gentle scroll reveal (skipped for reduced-motion users via CSS)
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>
